@@ -24,6 +24,30 @@
           "value": "该猜想询问，在量子比特信道的离散反馈中，利用先前的测量结果能否提高最优纠缠保真度。"
         }
       },
+      "review": {
+        "boundary_cases": "At a single step both corrections produce the same matrix absolute value. Zero and singular Kraus matrices have a well-defined absolute value, and normalization excludes an empty family.",
+        "correspondence": {
+          "conclusion": "The optimized Bayesian entanglement fidelity equals the optimized Markovian entanglement fidelity for all such channels and horizons.",
+          "correspondence": "The target uses a dependent family of finite outcomes, ordered branch updates, a normalized squared trace modulus and two real suprema over admissible schedules.",
+          "definitions": "Equations one through eleven provide Kraus normalization, polar correction, branch order and entanglement fidelity. Equations thirteen and fourteen supply the separate optimizations.",
+          "hypotheses": "The channel is completely positive and trace-preserving on complex two by two matrices, with a positive finite number of uses and a finite Kraus family fixed for each use.",
+          "reviewer": "site-review-A75ux1RvZgyoTcq-1_5AtwYGsa_1KCWgSkLhvQ5siS0",
+          "scope": "The original quantifiers cover all qubit channel ranks and positive horizons. The paper’s Werner–Holevo-related example request concerns a separate question on page twelve.",
+          "source_statement": "Conjecture Nine on page eight of the first arXiv version states equality of the two optimized feedback fidelities for every qubit channel and every step count."
+        },
+        "dependencies": "The target imports Mathlib. It uses finite sums, complex matrix linear maps, conjugate transpose, matrix absolute value, matrix trace, squared complex norm and real supremum.",
+        "domains": "The channel acts on complex two by two matrices, the horizon is a positive natural number, and each step has a finite outcome set. The fidelity and its supremum are real.",
+        "evidence": {
+          "audit_sha256": "79c7c5e7ec2fdbf1bc9159b3e2d88bdd894b53f2c8ae3af537dc1c520d2611f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6015678af887acfa4ab99bcc775f78b3fdcaf2da1af4eda8fae06bd88f3caaa"
+        },
+        "nonvacuity": "Every admitted channel has a normalized Kraus family that can be reused at every step. The branch operators retain Kraus normalization and the usual trace inequality bounds the fidelity by one.",
+        "preparer": "site-publication-baf665d33d4d824a8f247c7c25ecbe1083f9e715",
+        "reviewer": "site-review-A75ux1RvZgyoTcq-1_5AtwYGsa_1KCWgSkLhvQ5siS0",
+        "source_sha256": "8a5fd2fcf03e48b65009ab96a108c245e81728e88bfae4ff4aacc0b2ad2c77bb",
+        "target_digest": "3c86bc79ef5c58802a07353a21a15c60d6b639b2574688933aa51b7313556c69"
+      },
       "source": {
         "authors": [
           "Milajiguli Rexiti",
@@ -36,7 +60,7 @@
         "revision": "baf665d33d4d824a8f247c7c25ecbe1083f9e715",
         "sha256": "8a5fd2fcf03e48b65009ab96a108c245e81728e88bfae4ff4aacc0b2ad2c77bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c86bc79ef5c58802a07353a21a15c60d6b639b2574688933aa51b7313556c69"
     }
   }

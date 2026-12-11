@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The normalization excludes an empty Kraus family in dimension two. A family may contain zero matrices or singular matrices.",
+      "clause": "channel-kraus",
+      "conclusion": "The Lean predicate requires normalization and pointwise operator-sum equality. Equality on density operators extends to all matrices because density operators complex-linearly span this matrix space.",
+      "definitions": "The matrix space has two complex rows and columns. The dagger becomes conjugate transpose, and the unit in the normalization is the identity matrix.",
+      "dependencies": "The channel description uses only complex linear maps, matrix multiplication, conjugate transpose and finite sums from Mathlib.",
+      "hypotheses": "A single normalized finite representation supplies the channel hypothesis. In finite dimension this characterizes complete positivity and trace preservation.",
+      "nonvacuity": "The identity map has the singleton identity Kraus family. Every admitted map supplies at least one family that can be reused at each step.",
+      "quantifiers": "The outer binder ranges over all complex linear maps on two by two matrices. A Kraus family represents the selected map only if its operator sum agrees on every input matrix.",
+      "scope_and_credit": "Equation one and its normalization belong to the original paper by Rexiti, Khabbazi Oskouei and Mancini. The qubit scope is the domain of their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one step there is just one choice of family. A family can be repeated at later steps and zero operators can be added without changing a fidelity.",
+      "clause": "kraus-schedules",
+      "conclusion": "The values predicate ranges over every finite schedule of that channel and records the fidelity for the supplied update rule.",
+      "definitions": "A natural size at each step indexes that step’s Kraus family by a finite initial segment. The dependent function of steps and outcomes records a full schedule.",
+      "dependencies": "The model uses finite outcome families indexed by step. The order-four unitary sampling on page eight is the numerical setup for the tested qubit families.",
+      "hypotheses": "A schedule satisfies the representation predicate at every step. Its family is fixed for the step, and the Bayesian correction can depend on the accumulated outcomes through its branch operator.",
+      "nonvacuity": "The family in the channel hypothesis can be used at every step, yielding a schedule for either correction rule and every positive horizon.",
+      "quantifiers": "Each of the finitely many uses has a finite outcome set and one family. The chosen family represents the same channel at every use, and its size can vary with the step.",
+      "scope_and_credit": "The original authors explicitly allow different environmental measurements at different steps in the paragraph following equation five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both updates give the same positive semidefinite matrix at the first use. A singular branch still has a positive semidefinite absolute value.",
+      "clause": "branch-recurrences",
+      "conclusion": "The Markovian rule left-multiplies the branch by the current operator’s absolute value. The Bayesian rule takes the absolute value of the current operator times the previous branch.",
+      "definitions": "The initial branch is the two by two identity matrix. The continuous-functional-calculus absolute value is the positive semidefinite square root of the adjoint times the matrix.",
+      "dependencies": "The recurrences use ordered list folding, matrix multiplication and the Mathlib continuous functional calculus for matrix absolute value.",
+      "hypotheses": "The update is applied to Kraus operators from the fixed schedule. Bayesian conditioning enters through the previously corrected branch, which depends on the earlier outcomes.",
+      "nonvacuity": "The identity initializes an actual fold for every valid sequence, and each step produces a matrix in the same space, including when its operator is zero.",
+      "quantifiers": "For every complete outcome sequence, the fold runs through all steps in increasing order and inserts the operator indexed by the current outcome.",
+      "scope_and_credit": "The two correction rules come from the original authors’ polar correction and multistep feedback formulas in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one use both terminal branches are positive semidefinite. Bayesian terminal branches remain positive semidefinite, so their squared trace modulus agrees with their real trace squared.",
+      "clause": "entanglement-fidelity",
+      "conclusion": "The target takes the squared complex norm of the trace of each terminal branch. This implements equation three even when a product of several positive matrices has complex trace.",
+      "definitions": "The maximally entangled overlap is the sum of squared trace moduli divided by the square of the dimension. The Lean real multiplier is one quarter in dimension two.",
+      "dependencies": "The fidelity uses the ordinary matrix trace and the squared norm on complex numbers. The trace-square notation in the multistep display is interpreted through equation three.",
+      "hypotheses": "Each family is normalized. For either rule this implies that the sum of the branch adjoint-times-branch matrices is the identity after each use.",
+      "nonvacuity": "For a normalized channel the branch sum has a real value between zero and one. The upper bound follows from the trace Cauchy–Schwarz inequality and branch normalization.",
+      "quantifiers": "For each chosen update and finite schedule, the sum runs over all functions selecting a single outcome at every step, including every possible complete branch.",
+      "scope_and_credit": "The entanglement fidelity definition and the dimension factor are those of the original authors. The explicit complex modulus preserves the meaning of the defining overlap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one step the update rules and hence their feasible value sets agree. For larger horizons the schedules remain free to vary with the use.",
+      "clause": "optimal-fidelities",
+      "conclusion": "The two supremum expressions give the optimized fidelities named in the conjecture. They impose no requirement that an optimizing schedule be shared.",
+      "definitions": "The target forms a real set of feasible values for each feedback rule and takes its supremum. The two sets use the same admissibility predicate.",
+      "dependencies": "The optima use the real least upper bound. The paper’s general optimized quantities precede its numerical search using four by four unitaries.",
+      "hypotheses": "The channel has a normalized finite representation and the number of uses is positive. The fidelity is bounded above by one for every admissible schedule.",
+      "nonvacuity": "Repeating a Kraus representation gives a value in both sets. Normalization and the trace bound make both real suprema well-defined.",
+      "quantifiers": "The two optima range independently over all finite schedules representing the fixed channel at every step of the given horizon.",
+      "scope_and_credit": "The two separate optimizations follow the original authors’ equations thirteen and fourteen. The finite numerical experiment motivates the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The model starts with one feedback step. The one-step equality is immediate from the updates, and the conjecture also covers every later step.",
+      "clause": "conjecture-nine",
+      "conclusion": "The asserted proposition is equality with the Bayesian optimum on the left and the Markovian optimum on the right, as written in Conjecture Nine.",
+      "definitions": "The primed quantity is the Bayesian optimum and the unprimed quantity is the Markovian optimum, with the same feedback definitions as in Section Two.",
+      "dependencies": "The frozen proposition imports Mathlib and expresses the equality solely through the two update rules and their real suprema.",
+      "hypotheses": "The binders require a normalized Kraus representation and a positive number of uses. They impose no additional rank, extremality or commutativity condition.",
+      "nonvacuity": "There are admissible qubit channels, such as the identity channel, and for each admitted channel a schedule exists at every positive horizon.",
+      "quantifiers": "The target ranges over every qubit channel admitting the given representation and every positive integer horizon. Both optimization domains are formed after those choices.",
+      "scope_and_credit": "Rexiti, Khabbazi Oskouei and Mancini pose Conjecture Nine on page eight. Their rank-two result and numerical tests give partial evidence, and the qutrit Werner–Holevo proof answers the separate example request on page twelve.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6015678af887acfa4ab99bcc775f78b3fdcaf2da1af4eda8fae06bd88f3caaa",
+  "repository": "lean4human/L4H-20261211-175651-6C1B-QubitChannelFeedbackFidelityEquality",
+  "reviewer_operation": "site-review-A75ux1RvZgyoTcq-1_5AtwYGsa_1KCWgSkLhvQ5siS0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the qubit channel and its Kraus normalization, the per-step schedule, both polar correction recurrences, the fidelity formula, the two independent optimizations and the universally quantified equality in Conjecture Nine. Section Two supplies the model and Section Three states the conjecture. The squared trace modulus follows from the overlap in equation three. The original authors’ rank-two result and numerical tests give partial evidence. The last paragraph of Section Five contains independent requests, including the one answered by the fixed qutrit Werner–Holevo theorem.",
+  "source_digest": "8a5fd2fcf03e48b65009ab96a108c245e81728e88bfae4ff4aacc0b2ad2c77bb",
+  "target_id": "proposition"
+}
