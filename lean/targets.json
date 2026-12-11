@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-175651-6C1B-QubitChannelFeedbackFidelityEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an outcome sequence $(x_1,\\ldots,x_n)$ of a schedule $K$, define the Markovian and Bayesian branch operators by\n\n$$\nM_0=B_0=I_2,\\qquad\nM_i=|K^{(i)}_{x_i}|M_{i-1},\\qquad\nB_i=|K^{(i)}_{x_i}B_{i-1}|\\quad(1\\le i\\le n).\n$$\n\nMarkovian feedback corrects the current Kraus operator at each step. Bayesian feedback corrects the accumulated branch, using the outcomes up to that step. The entanglement fidelities are\n\n$$\nf_{\\mathrm M}(K)=\\frac14\\sum_{(x_1,\\ldots,x_n)\\in X_1\\times\\cdots\\times X_n}\n  |\\operatorname{tr} M_n|^2,\\qquad\nf_{\\mathrm B}(K)=\\frac14\\sum_{(x_1,\\ldots,x_n)\\in X_1\\times\\cdots\\times X_n}\n  |\\operatorname{tr} B_n|^2.\n$$\n\nEach optimal fidelity is the supremum over the finite Kraus schedules of the given channel.\n\n$$\nF_n=\\sup_K f_{\\mathrm M}(K),\\qquad F'_n=\\sup_K f_{\\mathrm B}(K).\n$$\n\nConjecture. For every qubit channel $T$ and every integer $n\\ge 1$, one has $F'_n=F_n$.",
+          "title": "Equality of Bayesian and Markovian feedback fidelities for qubit channels",
+          "value": "The conjecture asks whether memory of earlier measurement outcomes can ever improve the optimal entanglement fidelity of discrete feedback for a qubit channel."
+        },
+        "zh": {
+          "statement": "给定方案 $K$ 的一个结果序列 $(x_1,\\ldots,x_n)$，如下定义马尔可夫和贝叶斯分支算子。\n\n$$\nM_0=B_0=I_2,\\qquad\nM_i=|K^{(i)}_{x_i}|M_{i-1},\\qquad\nB_i=|K^{(i)}_{x_i}B_{i-1}|\\quad(1\\le i\\le n).\n$$\n\n马尔可夫反馈在每一步校正当前的 Kraus 算子。贝叶斯反馈利用截至该步的结果校正累积的分支算子。两种反馈的纠缠保真度为\n\n$$\nf_{\\mathrm M}(K)=\\frac14\\sum_{(x_1,\\ldots,x_n)\\in X_1\\times\\cdots\\times X_n}\n  |\\operatorname{tr} M_n|^2,\\qquad\nf_{\\mathrm B}(K)=\\frac14\\sum_{(x_1,\\ldots,x_n)\\in X_1\\times\\cdots\\times X_n}\n  |\\operatorname{tr} B_n|^2.\n$$\n\n各自的最优保真度取遍该信道的有限 Kraus 方案求上确界。\n\n$$\nF_n=\\sup_K f_{\\mathrm M}(K),\\qquad F'_n=\\sup_K f_{\\mathrm B}(K).\n$$\n\n猜想。对每个量子比特信道 $T$ 和每个整数 $n\\ge 1$，都有 $F'_n=F_n$。",
+          "title": "量子比特信道的贝叶斯与马尔可夫反馈保真度相等",
+          "value": "该猜想询问，在量子比特信道的离散反馈中，利用先前的测量结果能否提高最优纠缠保真度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Milajiguli Rexiti",
+          "Samad Khabbazi Oskouei",
+          "Stefano Mancini"
+        ],
+        "locator": "First arXiv version, Section Three, printed page eight, Conjecture Nine.",
+        "path": "README.md",
+        "prior_credit": "Rexiti, Oskouei and Mancini proposed the conjecture, established the equality for channels of Kraus rank two in Remark Six, and reported numerical tests for higher Kraus ranks.",
+        "revision": "baf665d33d4d824a8f247c7c25ecbe1083f9e715",
+        "sha256": "8a5fd2fcf03e48b65009ab96a108c245e81728e88bfae4ff4aacc0b2ad2c77bb"
+      },
+      "state": "preparing",
+      "target_digest": "3c86bc79ef5c58802a07353a21a15c60d6b639b2574688933aa51b7313556c69"
+    }
+  }
 }
